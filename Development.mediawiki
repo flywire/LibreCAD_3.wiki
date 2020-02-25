@@ -1,6 +1,4 @@
-Welcome to the LibreCAD_3 wiki!
-
-This is a quick guide on how to create a LibreCAD 3 plugin with the example of the rectangle plugin.
+This development guide describes how to create a LibreCAD 3 plugin using a rectangle plugin example.
 
 == Plugin executions mode ==
 
