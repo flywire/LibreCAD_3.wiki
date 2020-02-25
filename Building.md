@@ -111,7 +111,7 @@ You need to compile Google Test in /usr/src/gtest/ and move the libraries in /us
 GCC version from Ubuntu 14 doesn't support C++14. You need to install GCC 4.9.
 http://askubuntu.com/a/456849
 
-Windows
+Windows  - flywire notes
 ========
 
 # Visual Studio
@@ -120,20 +120,28 @@ Install Visual Studio with:
 - CMake for Windows
 - Windows SDK
 
+# libdxfrw
+Start VS, Clone or checkout code, Repository: https://github.com/LibreCAD/libdxfrw, Local path: C:\Users\User\Source\Repos, Clone
+
+Build, Build all
+
 # Clone the repository
-Using Git Bash (or any other command line git command): 
+**Note Librecad_3 MUST be cloned recursively to pick up linked repositories.**
+
+Create a Librecad_3 directory under Repos path as used for libdxfrw
+Change to that directory
+Using Git Bash (or any other command line git command) [fairly sure this is installed with VS] Can probably run in explore address bar: 
 ```
 git clone --recursive https://github.com/LibreCAD/LibreCAD_3.git
 ```
 
-Using any GUI git client:
-Clone https://github.com/LibreCAD/LibreCAD_3.git recursively.
-
 # Using Conan (recommended)
-Conan is a package manager which provides C++ dependencies, compatible with Windows and Visual Studio. We recommand using it to simplify the compilation process.
+Conan is a package manager which provides C++ dependencies, compatible with Windows and Visual Studio. It is recommended to simplify the compilation process.
 
 ## Conan
 Download and install [Conan](https://conan.io/downloads.html).
+
+`E:\source\repos\LibreCAD_3>git pull origin Conan`
 
 ## Dependencies
 Open a terminal inside the `LibreCAD_3` repository folder.
@@ -151,17 +159,59 @@ conan install ..
 
 **Not all dependencies are available (see https://github.com/conan-io/wishlist/issues/124). They have to be installed manually (see next section)**
 Those dependencies are:
-- libdxfrw
+- libdxfrw - See above
+
 - Qt (version provided by binutils does not contains SVG/UiTools)
+select the latest version of the MSVC compiler; MSVC 2017 64-bit
 
 ## Configuration
 Change build type to RelWithDebInfo. Debug won't work as Conan libraries are compiled in release mode.
+
+Yes in VS (Project menu > CMake settings)
+
+Exactly which project (including path) should be open in VS?
+
+So you have to change it. You should see a dropdown with x64-Debug and it's where it has to be configured
+
+CMake settings are entered inside CMake command arguments, under Project>CMake settings
+
 
 Set CMake command arguments to and adapt to your configuration:
 ```
 -DLIBDXFRW_PATH=......./libdxfrw/out/install/x64-Debug 
 -DCMAKE_PREFIX_PATH=C:\Qt\5.14.1\msvc2017_64\lib\cmake
 ```
+
+```
+tinysplinecppd.dll not found error even though it's in E:\source\repos\LibreCAD_3\out\build\x64-Debug\bin directory
+```
+
+```
+add Qt's bin path to the PATH environment
+@Florian Does not work but does if qt dlls are in E:\source\repos\LibreCAD_3\out\build\x64-Debug\bin
+````
+
+Set QT Environment
+```
+set QTDIR=E:\Qt\5.14.1\msvc2017_64
+set QT_QPA_PLATFORM_PLUGIN_PATH=%QTDIR%\plugins\platforms\
+```
+
+copied the QT5dlls into the bin directory
+Copy DLLs to `E:\source\repos\LibreCAD_3\out\build\x64-Debug\bin`
+```
+opengl32sw.dll
+```
+
+GLEW
+- GLEW_ROOT should be set by CMake if it detects Conan
+
+OpenGL 3.1 configuration:
+```
+set QT_OPENGL=desktop
+```
+
+Run with VS green play button in the interface
 
 
 # Manual installation
@@ -251,4 +301,3 @@ http://discourse.mcneel.com/c/opennurbs
 If we are short of sample DXF files to test
 =========
 http://cadkit.blogspot.nl/p/sample-dxf-files.html
-
