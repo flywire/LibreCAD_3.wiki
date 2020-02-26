@@ -1,4 +1,14 @@
+== Introduction ==
+
 This development guide describes how to create a LibreCAD 3 plugin using a rectangle plugin example.
+
+LibreCAD_3 is designed for extensibilty and modularity, and the design has divided it into the following three parts:
+
+* Core kernel
+* User Interface
+* CADViewer
+
+In general, the core is written in C++ and the tools are written in Lua. Qt5 creator designer is used for the .ui files and the GitHub repository uses Git. Java bindings are included for tinyspline but they are not used.
 
 == Plugin executions mode ==
 
