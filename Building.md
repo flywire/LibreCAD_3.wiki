@@ -10,8 +10,8 @@ This is the new LibreCAD Kernel. With keeping in mind the extensibilty, modulari
 3) The CADViewer  
 
 
-Compilation Instructions
-==========
+Building from Source
+====================
 
 Required libraries
 ----------
@@ -25,10 +25,10 @@ Required libraries
 7) Lua >= 5.2
 8) Curl
 9) Boost
-10) LibDxfRW (see compilation instruction after)
+10) LibDxfRW (building instructions follow)
 
-LibDxfRW compilation
-----------
+LibDxfRW
+--------
 ```
 git clone https://github.com/LibreCAD/libdxfrw
 cd libdxfrw
@@ -39,8 +39,8 @@ make
 sudo make install
 ```
 
-LibreCAD compilation
-----------
+LibreCAD
+--------
  
 ```
 git clone --recursive https://github.com/LibreCAD/LibreCAD_3.git
@@ -57,7 +57,7 @@ make -j 4
 ```
 
 OSX MacPorts
-========
+============
 If you want to fool around with macports use these build instructions
 
 ```
@@ -75,7 +75,7 @@ For a release build you would do:
 
 
 OSX X-Code
-========
+==========
 
 If you like X-Code as your editor you can ask cmake to generate the build file for you.
 mkdir xcode
@@ -99,7 +99,7 @@ sudo ln -sf eigen3/unsupported unsupported
 any cmake guru care to comment on this oddity? Is there a way to prevent making that symlink?
 
 Ubuntu/Mint
-========
+===========
 
 ```
 apt-get install qttools5-dev qttools5-dev-tools libqt5opengl5-dev liblua5.2-dev git g++ gcc-4.8 libcairo2-dev libpango-1.0-0 libpango1.0-dev libboost-all-dev libqt5svg5 libgtest-dev libeigen3-dev libcurl4-gnutls-dev libgtk-3-dev
@@ -111,8 +111,8 @@ You need to compile Google Test in /usr/src/gtest/ and move the libraries in /us
 GCC version from Ubuntu 14 doesn't support C++14. You need to install GCC 4.9.
 http://askubuntu.com/a/456849
 
-Windows  - flywire notes
-========
+Windows - flywire notes
+=======
 
 **Note:** This process will install Visual Studio then use the folders generated to install Conan and the dependencies requiring manual installation (libdxfrw and Qt - see https://github.com/conan-io/wishlist/issues/124). Change `C:\Source\Repos` as required.
 
@@ -130,7 +130,7 @@ Start Visual Studio, Clone or checkout code, Repository: https://github.com/Libr
 - Build, Build all
 - Install DXFRW
 
-Note the folder where it was installed (ex: `C:\Source\Repos\libdxfrw\out\install\x64-Debug`)
+Note the folder where it was installed (eg: `C:\Source\Repos\libdxfrw\out\install\x64-Debug`)
 
 ## Clone Librecad_3 repository
 **Note: Librecad_3 MUST be cloned recursively to pick up linked repositories.**
@@ -257,28 +257,3 @@ In `Project > CMake Settings`, set the following CMake options, after adapting t
 `-DBoost` options were added because the latest version of Boost wasn't supported by CMake. They may not be necessary anymore.
 
 Add the folders containing the .dll files in your `PATH` environment variable
-
-Reading materials for feature usage
-=========
-
-If we want to support associative drawings, this is a good introduction to get started
-http://www.ellenfinkelstein.com/acadblog/understanding-how-dimensions-are-associated-with-objects/
-
-
-
-Some comment's created with
-=========
-
-http://patorjk.com/software/taag/#p=display&c=c&f=Three%20Point&t=DimAligned
-
-
-List of apparently awesome frameworks
-=========
-https://github.com/fffaraz/awesome-cpp
-https://github.com/retuxx/tinyspline
-https://github.com/ebassi/graphene
-http://discourse.mcneel.com/c/opennurbs
-
-If we are short of sample DXF files to test
-=========
-http://cadkit.blogspot.nl/p/sample-dxf-files.html
