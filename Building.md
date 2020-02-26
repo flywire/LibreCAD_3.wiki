@@ -119,13 +119,13 @@ Windows  - flywire notes
 All command lines are run in a terminal. Navigate to folder in Explorer, on the address bar enter `cmd`, run command(s) then enter `exit` to close the terminal.
 
 ## Visual Studio
-Install Visual Studio with:
+Install [Visual Studio](https://visualstudio.microsoft.com/downloads/) Community edition with:
 - C++
 - CMake for Windows
 - Windows SDK
 
 ## libdxfrw
-Start Visual Studio, Clone or checkout code, Repository: https://github.com/LibreCAD/libdxfrw, Local path: `C:\Users\User\Source\Repos`, Clone
+Start Visual Studio, Clone or checkout code, Repository: https://github.com/LibreCAD/libdxfrw, Local path: `C:\Source\Repos`, Clone
 
 Build, Build all
 
