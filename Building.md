@@ -114,9 +114,9 @@ http://askubuntu.com/a/456849
 Windows  - flywire notes
 ========
 
-**Note:** This process will install Visual Studio then use the folders generated to install Conan and the dependencies requiring manual installation (libdxfrw and Qt - see https://github.com/conan-io/wishlist/issues/124).
+**Note:** This process will install Visual Studio then use the folders generated to install Conan and the dependencies requiring manual installation (libdxfrw and Qt - see https://github.com/conan-io/wishlist/issues/124). Change `C:\Source\Repos` as required.
 
-All command lines are run in a terminal. Navigate to folder in Explorer, on the address bar enter `cmd`, run command(s) then enter `exit` to close the terminal.
+All command lines are run in a terminal. Navigate to the folder in Explorer, on the address bar enter `cmd`, run command(s) then close the terminal by entering `exit`.
 
 ## Visual Studio
 Install [Visual Studio](https://visualstudio.microsoft.com/downloads/) Community edition with:
@@ -127,12 +127,15 @@ Install [Visual Studio](https://visualstudio.microsoft.com/downloads/) Community
 ## libdxfrw
 Start Visual Studio, Clone or checkout code, Repository: https://github.com/LibreCAD/libdxfrw, Local path: `C:\Source\Repos`, Clone
 
-Build, Build all
+- Build, Build all
+- Install DXFRW
+
+Note the folder where it was installed (ex: `C:\Source\Repos\libdxfrw\out\install\x64-Debug`)
 
 ## Clone Librecad_3 repository
 **Note: Librecad_3 MUST be cloned recursively to pick up linked repositories.**
 
-Navigate to the Repos floder as used for libdxfrw, create a `Librecad_3` folder and navigate to it. [Fairly sure git is installed with VS]: 
+Navigate to the Repos folder as used for libdxfrw, create a `Librecad_3` folder and navigate to it. [Fairly sure git is installed with VS]: 
 ```
 git clone --recursive https://github.com/LibreCAD/LibreCAD_3.git
 ```
@@ -167,7 +170,7 @@ CMake settings are entered inside CMake command arguments, under Project>CMake s
 
 Set CMake command arguments to and adapt to your configuration:
 ```
--DLIBDXFRW_PATH=......./libdxfrw/out/install/x64-Debug 
+-DLIBDXFRW_PATH=...../libdxfrw/out/install/x64-Debug 
 -DCMAKE_PREFIX_PATH=C:\Qt\5.14.1\msvc2017_64\lib\cmake
 ```
 
