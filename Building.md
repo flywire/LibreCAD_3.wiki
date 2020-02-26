@@ -114,67 +114,56 @@ http://askubuntu.com/a/456849
 Windows  - flywire notes
 ========
 
-# Visual Studio
+**Note:** This process will install Visual Studio then use the folders generated to install Conan and the dependencies requiring manual installation (libdxfrw and Qt - see https://github.com/conan-io/wishlist/issues/124).
+
+All command lines are run in a terminal. Navigate to folder in Explorer, on the address bar enter `cmd`, run command(s) then enter `exit` to close the terminal.
+
+## Visual Studio
 Install Visual Studio with:
 - C++
 - CMake for Windows
 - Windows SDK
 
-# libdxfrw
-Start VS, Clone or checkout code, Repository: https://github.com/LibreCAD/libdxfrw, Local path: C:\Users\User\Source\Repos, Clone
+## libdxfrw
+Start Visual Studio, Clone or checkout code, Repository: https://github.com/LibreCAD/libdxfrw, Local path: `C:\Users\User\Source\Repos`, Clone
 
 Build, Build all
 
-# Clone the repository
-**Note Librecad_3 MUST be cloned recursively to pick up linked repositories.**
+## Clone Librecad_3 repository
+**Note: Librecad_3 MUST be cloned recursively to pick up linked repositories.**
 
-Create a Librecad_3 directory under Repos path as used for libdxfrw
-Change to that directory
-Using Git Bash (or any other command line git command) [fairly sure this is installed with VS] Can probably run in explore address bar: 
+Navigate to the Repos floder as used for libdxfrw, create a `Librecad_3` folder and navigate to it. [Fairly sure git is installed with VS]: 
 ```
 git clone --recursive https://github.com/LibreCAD/LibreCAD_3.git
 ```
 
-# Using Conan (recommended)
-Conan is a package manager which provides C++ dependencies, compatible with Windows and Visual Studio. It is recommended to simplify the compilation process.
-
 ## Conan
+Conan is a package manager providing C++ dependencies compatible with Windows and Visual Studio which simplifies the compilation process.
+
 Download and install [Conan](https://conan.io/downloads.html).
 
-`E:\source\repos\LibreCAD_3>git pull origin Conan`
+`C:\source\repos\LibreCAD_3>git pull origin Conan`
 
 ## Dependencies
-Open a terminal inside the `LibreCAD_3` repository folder.
-Add the bincrafters repository
+Navigate to the `LibreCAD_3` repository folder and add the bincrafters repository:
 ```
 conan remote add bincrafters https://api.bintray.com/conan/bincrafters/public-conan 
 ```
 
-Download and install the dependencies (in a terminal inside LibreCAD_3 folder):
+Download and install the dependencies. Navigate to the `LibreCAD_3` folder, create a `conan` folder and navigate to it:
 ```
-mkdir conan
-cd conan
 conan install ..
 ```
 
-**Not all dependencies are available (see https://github.com/conan-io/wishlist/issues/124). They have to be installed manually (see next section)**
-Those dependencies are:
-- libdxfrw - See above
-
-- Qt (version provided by binutils does not contains SVG/UiTools)
-select the latest version of the MSVC compiler; MSVC 2017 64-bit
+## Qt
+Download and install Qt (open source version) from https://www.qt.io/download. You must select at least one version of Qt for the MSVC compiler and the correct architecture.
 
 ## Configuration
-Change build type to RelWithDebInfo. Debug won't work as Conan libraries are compiled in release mode.
+Change build type to RelWithDebInfo. (Debug won't work as Conan libraries are compiled in release mode.)
 
-Yes in VS (Project menu > CMake settings)
-
-Exactly which project (including path) should be open in VS?
-
-So you have to change it. You should see a dropdown with x64-Debug and it's where it has to be configured
+To configure CMake settings you should see a dropdown with x64-Debug and it's where it has to be configured.
 
 CMake settings are entered inside CMake command arguments, under Project>CMake settings
-
 
 Set CMake command arguments to and adapt to your configuration:
 ```
@@ -182,37 +171,26 @@ Set CMake command arguments to and adapt to your configuration:
 -DCMAKE_PREFIX_PATH=C:\Qt\5.14.1\msvc2017_64\lib\cmake
 ```
 
-```
-tinysplinecppd.dll not found error even though it's in E:\source\repos\LibreCAD_3\out\build\x64-Debug\bin directory
-```
-
-```
-add Qt's bin path to the PATH environment
-@Florian Does not work but does if qt dlls are in E:\source\repos\LibreCAD_3\out\build\x64-Debug\bin
-````
-
 Set QT Environment
 ```
-set QTDIR=E:\Qt\5.14.1\msvc2017_64
+set QTDIR=C:\Qt\5.14.1\msvc2017_64
 set QT_QPA_PLATFORM_PLUGIN_PATH=%QTDIR%\plugins\platforms\
 ```
 
-copied the QT5dlls into the bin directory
-Copy DLLs to `E:\source\repos\LibreCAD_3\out\build\x64-Debug\bin`
-```
-opengl32sw.dll
-```
+Add Qt `bin` folder (`C:\Qt\5.14.1\msvc2017_64\bin`) to the PATH environment variable.
 
-GLEW
-- GLEW_ROOT should be set by CMake if it detects Conan
+Note: If _qt dll not found errors_ are generated copy QT5dlls to `C:\source\repos\LibreCAD_3\out\build\x64-Debug\bin`
 
-OpenGL 3.1 configuration:
+When CMake detects Conan it should set GLEW_ROOT
+
+## OpenGL 3.1
+Some old graphics cards need OpenGL 3.1 configuration:
+
+Find `opengl32sw.dll`, copy to `C:\source\repos\LibreCAD_3\out\build\x64-Debug\bin` and set Environment:
 ```
 set QT_OPENGL=desktop
 ```
-
 Run with VS green play button in the interface
-
 
 # Manual installation
 ## Dependencies 
