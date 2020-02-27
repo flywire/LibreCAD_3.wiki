@@ -10,6 +10,19 @@ LibreCAD_3 is designed for extensibilty and modularity, and the design has divid
 
 In general, the core is written in C++ and the tools are written in Lua. Qt5 creator designer is used for the .ui files and the GitHub repository uses Git. Java bindings are included for tinyspline but they are not used.
 
+=== Code Folder Structure ===
+
+* lcUI: LC3 GUI, using Qt
+* lcUILua: LC3 GUI (disposition mainly), and tools
+* lcadluascript: bindings between LC3 kernel and Lua. A tool was created to generate the bindings files: https://github.com/feragon/cpp2lua
+* lckernel: LC3 kernel, contains entities models, operations, maths…
+* lcviewernoqt: LC3 renderer, independent from Qt
+* luacmdinterface: LC3 cli tool, renders images from Lua scripts
+* persistence: lib that writes/loads drawings to/from files
+* scripts: useful bash scripts
+* third_party: external libs
+* unittest: Unit tests
+
 == Plugin executions mode ==
 
 === Plugin in GUI mode ===
