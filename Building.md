@@ -133,7 +133,7 @@ Conan is a package manager providing C++ dependencies compatible with Windows an
 
 Download and install [Conan](https://conan.io/downloads.html).
 
-`C:\source\repos\LibreCAD_3>git pull origin Conan`
+~~`C:\source\repos\LibreCAD_3>git pull origin Conan`~~
 
 ## Dependencies
 Navigate to the `LibreCAD_3` repository folder and add the bincrafters repository:
