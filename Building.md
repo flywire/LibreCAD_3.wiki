@@ -133,8 +133,6 @@ Conan is a package manager providing C++ dependencies compatible with Windows an
 
 Download and install [Conan](https://conan.io/downloads.html).
 
-~~`C:\source\repos\LibreCAD_3>git pull origin Conan`~~
-
 ## Dependencies
 Navigate to the `LibreCAD_3` repository folder and add the bincrafters repository:
 ```
@@ -150,17 +148,9 @@ conan install ..
 Download and install Qt (open source version) from https://www.qt.io/download. You must select at least one version of Qt for the MSVC compiler and the correct architecture.
 
 ## Configuration
-Change build type to RelWithDebInfo. (Debug won't work as Conan libraries are compiled in release mode.)
-
-To configure CMake settings you should see a dropdown with x64-Debug and it's where it has to be configured.
-
-CMake settings are entered inside CMake command arguments, under Project>CMake settings
-
-Set CMake command arguments to and adapt to your configuration:
-```
--DLIBDXFRW_PATH=...../libdxfrw/out/install/x64-Debug 
--DCMAKE_PREFIX_PATH=C:\Qt\5.14.1\msvc2017_64\lib\cmake
-```
+### Set Computer's Environment
+Control Panel > System and Security > System > Advanced system settings  
+Advanced > Environment Variables
 
 Set QT Environment
 ```
@@ -168,20 +158,33 @@ set QTDIR=C:\Qt\5.14.1\msvc2017_64
 set QT_QPA_PLATFORM_PLUGIN_PATH=%QTDIR%\plugins\platforms\
 ```
 
-Add Qt `bin` folder (`C:\Qt\5.14.1\msvc2017_64\bin`) to the PATH environment variable.
+Add to the PATH environment variable the Qt `bin` folder (`C:\Qt\5.14.1\msvc2017_64\bin`).
 
-Note: If _qt dll not found errors_ are generated copy QT5dlls to `C:\source\repos\LibreCAD_3\out\build\x64-Debug\bin`
+### Visual Studio CMake
 
-When CMake detects Conan it should set GLEW_ROOT
+Open project in Visual Studio and configure CMake settings under Project > CMake settings
 
-## OpenGL 3.1
-Some old graphics cards need OpenGL 3.1 configuration:
+Configuration name: ```x64-Debug```
+
+Configuration type: ```RelWithDebInfo``` (Debug won't work as Conan libraries are compiled in release mode.)
+
+CMake command arguments, adapting to your configuration:
+```
+-DLIBDXFRW_PATH=C:\Source\Repos\libdxfrw\out\install\x64-Debug 
+-DCMAKE_PREFIX_PATH=C:\Qt\5.14.1\msvc2017_64\lib\cmake
+```
+
+Run in Visual Studio by clicking green play button.  
+When CMake detects Conan it should set GLEW_ROOT.  
+If _dll not found errors_ are generated copy dlls to `C:\source\repos\LibreCAD_3\out\build\x64-Debug\bin` as a workaround.
+
+### OpenGL
+Some old graphics cards need OpenGL configuration:
 
 Find `opengl32sw.dll`, copy to `C:\source\repos\LibreCAD_3\out\build\x64-Debug\bin` and set Environment:
 ```
 set QT_OPENGL=desktop
 ```
-Run with VS green play button in the interface
 
 # Manual installation
 ## Dependencies 
@@ -197,7 +200,7 @@ Unzip it on your disk (`C:\local\eigen-3.3.7`)
 Download and install Qt (open source version) from https://www.qt.io/download
 You must select at least one version of Qt for the MSVC compiler and the correct architecture.
 
-Add Qt `bin` folder (`C:\Qt\5.14.1\msvc2017_64\bin`) to the PATH environment variable.
+Add to the PATH environment variable the Qt `bin` folder (`C:\Qt\5.14.1\msvc2017_64\bin`).
 
 ### Lua
 Download Windows binaries (dll15) here: https://sourceforge.net/projects/luabinaries/files/5.3.5/Windows%20Libraries/Dynamic/
